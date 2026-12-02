@@ -8,7 +8,7 @@ class LexicalEntry:
     """
         Basic lexical entry class that denotes all properites of a Chinese word/expression
             entry_id: a key that uniquely identifes each LexicalEntry
-            hanzi: the hanzi representation 
+            simplified: the simplified representation 
             traditional: the traditional representaiton 
             pinyin: the pinyin representation
             characters: a list of all characters used in the LexicalEntry
@@ -21,7 +21,7 @@ class LexicalEntry:
 
     def __init__(self, 
                 entry_id: str,
-                hanzi: str, 
+                simplified: str, 
                 traditional: str, 
                 pinyin: str, 
                 characters: list[Character], 
@@ -31,7 +31,7 @@ class LexicalEntry:
                 examples: list[ExampleSentence]) -> None:
         
         self.entry_id = entry_id
-        self.hanzi = hanzi
+        self.simplified = simplified
         self.traditional = traditional
         self.pinyin = pinyin
         self.characters = characters
@@ -43,8 +43,8 @@ class LexicalEntry:
     def get_entry_id(self) -> str:
         return self.entry_id
 
-    def get_hanzi(self) -> str:
-        return self.hanzi
+    def get_simplified(self) -> str:
+        return self.simplified
 
     def get_traditional(self) -> str:
         return self.traditional
@@ -69,7 +69,7 @@ class LexicalEntry:
 
     def contains_character(self, other: Character) -> bool:
         for ch in self.characters:
-            if other.hanzi == ch.hanzi:
+            if other.simplified == ch.simplified:
                 return True
 
         return False

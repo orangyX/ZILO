@@ -5,12 +5,12 @@ class Meaning:
         Minimal Meaning class; a character/lexical entry stores a list of Meaning objects
     """
 
-    def __init__(self, definition: str, part_of_speech=PartOfSpeech|None) -> None:
-        self.definition = definition
+    def __init__(self, meaning: str, part_of_speech=PartOfSpeech|None) -> None:
+        self.meaning = meaning
         self.part_of_speech = part_of_speech
 
-    def get_definition(self) -> str:
-        return self.definition
+    def get_meaning(self) -> str:
+        return self.meaning
 
     def get_part_of_speech(self) -> PartOfSpeech:
         return self.part_of_speech
